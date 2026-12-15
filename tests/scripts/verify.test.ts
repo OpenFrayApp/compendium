@@ -51,6 +51,24 @@ describe('verification command', () => {
     expect(result.status).toBe(7)
   })
 
+  it.each([13, 14, 15, 16])(
+    'checks the Python 3.%i version before loading dependencies',
+    (minor) => {
+      const probe = `
+import runpy, sys, unittest, pathlib
+sys.version_info = (3, ${minor}, 0, 'final', 0)
+runpy.run_path('scripts/test-python.py')
+`
+      const result = spawnSync(process.env.PYTHON ?? 'python3', ['-S', '-c', probe], {
+        encoding: 'utf8'
+      })
+      expect(result.status).toBe(1)
+      expect(result.stderr).toContain(
+        minor < 14 ? 'Python 3.14 or newer' : 'Install requirements.txt'
+      )
+    }
+  )
+
   it('fails explicitly when required Python dependencies are unavailable', () => {
     const result = spawnSync(process.env.PYTHON ?? 'python3', ['-S', 'scripts/test-python.py'], {
       encoding: 'utf8'

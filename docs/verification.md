@@ -2,11 +2,10 @@
 
 ## Install
 
-Use Node 24, npm, and Python 3.14 on macOS or Linux.
-The version files declare the supported runtime lines.
-`package.json` also declares the Node requirement.
-The verification command rejects other Node and Python runtime lines.
-Windows and older runtimes have not been verified.
+Use Node 24, npm, and Python 3.14 or newer on macOS or Linux.
+The `.python-version` file selects Python 3.15 for local development.
+Verification checks for Node 24 and a minimum Python version of 3.14.
+Newer Python releases also need compatible builds of the pinned dependencies.
 
 Install dependencies from the repository root:
 

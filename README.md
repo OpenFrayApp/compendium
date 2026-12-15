@@ -15,8 +15,8 @@ The console consumes generated JSON; it does not run these tools.
 
 ## Setup
 
-Use Node 24, npm, and Python 3.14 on macOS or Linux.
-The version files declare the supported runtime lines.
+Use Node 24, npm, and Python 3.14 or newer on macOS or Linux.
+The `.python-version` file selects Python 3.15 for local development.
 The scripts run `.ts` files directly through Node; no build step is required.
 The original-content example below needs only Node and npm.
 

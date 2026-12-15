@@ -6,8 +6,8 @@ import sys
 import unittest
 from pathlib import Path
 
-if sys.version_info[:2] != (3, 14):
-    sys.exit("Python 3.14 is required; see docs/verification.md")
+if sys.version_info < (3, 14):
+    sys.exit("Python 3.14 or newer is required; see docs/verification.md")
 
 for module in ("fitz", "pdfplumber"):
     try:
